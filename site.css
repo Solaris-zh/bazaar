@@ -183,6 +183,8 @@ article .lessonVideo{margin-block:22px}
 .rankEmpty svg{color:var(--gold);height:38px;width:38px;margin:auto auto 14px}
 .rankEmpty p{margin:10px auto 0;max-width:480px}
 .rankHeading{justify-content:space-between;flex-wrap:wrap;margin:12px 0 18px}
+.rankLinks{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%}
+.rankLinks:has(video){width:100%}
 .rankHeading h2{margin-top:6px;font-size:clamp(23px,2.1vw,32px)}
 .rankSwitch{flex-wrap:wrap;margin:12px 0;font-size:15px}
 .rankSwitch b{color:var(--dim);font-size:14px;margin-right:10px}
@@ -252,7 +254,18 @@ dialog:has(> .inside > .boardMeta) .choices{margin-top:5px}
 @media(max-width:719px){.boardMeta .field{flex-basis:100%}}
 /* Tier lists */
 dialog.wide:has(> .inside > :is(.rankMeta,.lineupEditor)){width:min(1480px,96vw);max-height:96dvh}
-.rankMeta{display:grid;grid-template-columns:1fr 1fr 1.4fr 1.8fr;gap:12px}
+.rankMeta{display:grid;grid-template-columns:.85fr 1fr 1.3fr 1.7fr 1.8fr;gap:12px}
+@media(max-width:1050px){
+ .rankMeta{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .rankMeta .field{grid-column:span 2}
+ .rankMeta .field:nth-last-child(-n+2){grid-column:span 3}
+}
+@media(max-width:540px){
+ .rankMeta .field{grid-column:span 3}
+ .rankMeta .field:nth-child(n+3){grid-column:1/-1}
+ .rankLinks{gap:6px}
+ .rankLinks .btn{font-size:13px;padding:8px;gap:5px}
+}
 .rankExtra{margin:16px 0}
 .emptyRanks>p{text-align:center;margin:18px 0}
 .tierLayout{min-width:0}
@@ -304,7 +317,6 @@ dialog.wide:has(> .inside > :is(.rankMeta,.lineupEditor)){width:min(1480px,96vw)
 .rankHeading .btn{white-space:nowrap}
 .rankPanel>.notes{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 20px}
 @media(max-width:850px){
- .rankMeta{grid-template-columns:1fr 1fr}
  .editingTiers .tierLayout{grid-template-columns:1fr}
  .editingTiers .tierBank{position:static}
  .tierBank .tierTray{max-height:28dvh}
@@ -410,6 +422,15 @@ dialog.wide:has(> .inside > :is(.rankMeta,.lineupEditor)){width:min(1480px,96vw)
 .boardWrap .board{margin:0;aspect-ratio:calc(var(--count)*.49);border-radius:12px 12px 0 0;border-bottom:none;grid-template-rows:minmax(0,1fr)}
 .boardWrap .cellRow{padding-top:0;position:relative;border-top:none;border-radius:0 0 12px 12px}
 .boardWrap .slot b{color:#fff;background:linear-gradient(transparent,#0d0913ef 50%);padding:7px 2px 3px;line-height:1.35;text-align:center;text-shadow:0 1px 2px #000}
+.boardWrap .slot:has(.enchantedName){container-type:inline-size}
+.boardWrap .slot .enchantedName{display:flex;align-items:center;justify-content:center;gap:2px;padding:7px 1px 3px;font-size:clamp(10px,calc((100cqw - 5px) / var(--letters)),13px);line-height:1.2;background:linear-gradient(transparent,#0d0913f5 7px);text-shadow:0 1px 2px #000}
+.enchantedName span:first-child{flex:none}
+.enchantedName span:last-child{min-width:0;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+/* On a single narrow cell keep the enchant to the left of the card name. */
+@container (max-width:44px){
+ .boardWrap .slot .enchantedName{align-items:flex-end;gap:1px;font-size:clamp(9px,41cqw,11px);line-height:1.05}
+ .boardWrap .slot .enchantedName span{writing-mode:vertical-rl;white-space:nowrap;max-height:130cqw;overflow:hidden;text-overflow:ellipsis}
+}
 .boardWrap .slot.active{outline:2px solid #ffdb95;outline-offset:1px}
 .boardWrap .slot,.boardWrap .blank{isolation:isolate}
 .boardWrap .blank.aimed{outline:2px dashed var(--gold);outline-offset:-2px;color:var(--gold)}
