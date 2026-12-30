@@ -183,7 +183,99 @@ article .lessonVideo{margin-block:22px}
 .itemBoards:hover,.itemBoards:focus-visible{background:#ffca79;color:#271907}
 @media(max-width:620px){.itemBoards{right:6px;top:110px;font-size:12px;padding:5px 8px}}
 
+/* 首页图鉴按物品占格分配宽度，卡图保持原始比例。 */
+.homeShelf{container:homeShelf / inline-size}
+.featuredCards{display:flex;flex-wrap:wrap;gap:var(--gap);--gap:14px}
+.featuredCard{position:relative;container:featured / inline-size;--unit:var(--wide);flex:var(--slots) 0 calc(var(--slots) * var(--unit));min-width:0}
+.featuredFace{position:relative;display:block;width:100%;isolation:isolate;overflow:hidden;border-radius:12px;text-align:left;background:var(--panel);box-shadow:0 4px 12px #0003}
+.featuredFace .art{width:100%;border-radius:0;z-index:-1}
+.featuredFace:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--tone);z-index:-1;background:linear-gradient(0deg,#0d0813f5,#100a16a8 17%,transparent 46%)}
+.featuredFace b{position:absolute;inset:auto 10px 9px;font-size:17px;line-height:1.3;text-shadow:0 1px 4px #000;overflow-wrap:anywhere}
+.featuredFace:hover,.featuredFace:focus-visible{box-shadow:0 0 0 2px var(--gold),0 6px 15px #0005}
+.featuredLesson,.featuredMeta,.featuredMeta a{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.featuredLesson{position:absolute;left:8px;top:8px;color:#ffdb9f;font-size:13px;line-height:1.3;font-weight:600;padding:5px 8px;border-radius:7px;background:#1b1011e6;border:1px solid #ffcb8066;box-shadow:0 2px 6px #0003}
+.featuredLesson:hover,.featuredLesson:focus-visible{color:#251704;background:#ffcd80}
+.featuredLesson svg,.featuredMeta svg{width:14px;height:14px}
+.featuredMeta{justify-content:space-between;min-height:32px;padding:4px 2px 0;color:var(--dim);font-size:13px}
+.featuredMeta a{color:var(--gold);padding-block:4px;gap:3px}
+.featuredMeta a:hover{text-decoration:underline}
+@container featured (width < 162px){.featuredMeta a span{display:none}}
+@container featured (width < 115px){
+ .featuredFace b{inset:auto 6px 8px;font-size:15px}
+ .featuredMeta>span span{display:none}
+ .featuredLesson{left:5px;top:5px;padding:4px 6px;font-size:12px}
+}
+@container featured (width < 76px){
+ .featuredMeta{font-size:12px;gap:2px;padding-inline:0}
+ .featuredMeta svg{width:12px}
+ .featuredLesson svg{display:none}
+}
+@container featured (width < 64px){
+ .featuredMeta>span{display:none}
+ .featuredFace b{font-size:13px;inset:auto 4px 6px}
+ .featuredLesson{padding:4px}
+}
+@container homeShelf (width < 870px){
+ .featuredCards{--gap:12px}
+ .featuredCard{--unit:var(--mid)}
+}
+@container homeShelf (width < 545px){
+ .featuredCards{--gap:10px}
+ .featuredCard{--unit:var(--narrow)}
+}
+@media(max-width:375px){
+ .bar,.bar .tools,.bar .brand{gap:6px}
+ .bar .brand{font-size:20px}
+ .bar .brand svg,.bar .tools img{width:26px;height:26px}
+}
+
 /* Local editing and published lesson pages */
+.mediaInput{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:100%;border-radius:10px;vertical-align:middle}
+.mediaInput .thumb{margin:0 5px 0 0}
+.mediaInput.mediaOver{outline:2px dashed var(--gold);outline-offset:3px;background:#ffba5026}
+.mediaInput .mediaPaste{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px dashed #8f7455;background:#ffbf6a0b;color:var(--gold);padding:0}
+.mediaPaste svg{width:17px;height:17px}
+.mediaPaste:enabled:hover,.mediaPaste:focus-visible{border-style:solid;background:#ffbf6a22}
+.mediaInput [role=status]{flex-basis:100%;color:var(--gold);font-size:13px;max-width:310px;white-space:normal}
+.mediaWide{position:relative;width:100%}
+.mediaWide .tierFile{width:100%;padding-inline:48px}
+.mediaWide>.mediaPaste{position:absolute;right:10px;top:10px}
+.writing:has(textarea:focus) textarea{border-color:#b38c5d}
+.layoutTools,.layoutPicker{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.layoutTools{margin-bottom:12px}
+.layoutTools small{flex:1 1 200px}
+.layoutTools button{overflow-wrap:anywhere;text-align:left}
+.boardIndex{margin:16px 0 8px}
+.boardIndex summary{color:var(--gold);cursor:pointer;font-weight:600;width:fit-content}
+.boardIndex small{margin-left:6px;font-weight:400}
+.boardIndex .formationRow{margin:6px 0;padding:8px 12px}
+article .articleHeading{line-height:1.4;font-weight:750;overflow-wrap:anywhere;letter-spacing:0;margin:1.5em 0 .56em}
+article h1.articleHeading{font-size:clamp(28px,3.2vw,34px)}
+article h2.articleHeading{font-size:clamp(24px,2.7vw,28px)}
+article h3.articleHeading{font-size:clamp(21px,2.4vw,24px)}
+article h4.articleHeading{font-size:clamp(19px,2vw,21px)}
+article h5.articleHeading{font-size:18px;color:var(--gold)}
+article h6.articleHeading{font-size:16px;color:var(--gold)}
+.combo>.more{align-self:center;color:var(--gold);background:none;border:0}
+.comboEdit{flex:1 0 100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.comboEdit input{flex:1 1 240px;min-width:0;color:var(--ink);font:inherit;padding:10px;border:1px solid var(--edge);border-radius:8px;background:var(--panel)}
+.comboEdit small{flex-basis:100%;overflow-wrap:anywhere}
+.combo .comboEdit button{padding:8px 12px}
+.layoutPicker{font-size:14px;font-weight:600;color:var(--gold);width:fit-content}
+.layoutPicker select{font:inherit;color:var(--ink);background:#262327;border:1px solid #71614f;border-radius:8px;padding:8px 12px;cursor:pointer}
+.layoutBlock>.layoutPicker{margin:16px 0 6px}
+.articleColumns{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:clamp(8px,2vw,22px);margin:22px 0;align-items:start}
+.articleColumn{min-width:0;overflow-wrap:anywhere}
+.articleColumn>:first-child{margin-top:0}
+.articleColumn>:last-child{margin-bottom:0}
+.articleColumn .guideJump{margin:0}
+.layoutPhoto>button{display:block;width:100%;cursor:zoom-in;padding:0}
+.layoutPhoto>button img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain;margin:0 auto}
+.layoutPhoto figcaption{font-size:14px;margin-top:7px}
+.articleColumn .combo{gap:6px}
+.articleColumn .combo button{max-width:100%;padding:7px}
+.articleColumn .combo .art{max-width:100%;height:70px}
+@media(max-width:620px){.articleColumns{grid-template-columns:repeat(2,minmax(0,1fr))}.articleColumn:has(.inlineBoard){grid-column:1/-1}}
 .guideThumb{display:inline-block;vertical-align:top;width:calc(33.333% - 12px);margin:10px 6px;font-size:14px}
 .guideThumb>button{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;width:100%;aspect-ratio:1.35;background:var(--panel);border:1px solid var(--edge);border-radius:12px;cursor:zoom-in;overflow:hidden}
 .guideThumb>button:hover{border-color:var(--gold)}
