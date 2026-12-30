@@ -166,9 +166,23 @@ article .lessonVideo{margin-block:22px}
 }
 
 .itemCell{position:relative}
+.ribbon{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:0 2px 7px #0005}
+.ribbon svg{width:14px;height:14px;stroke-width:2.3}
+.stage .ribbon{inset:auto auto 8px 9px;padding:5px 9px;border-radius:16px;line-height:1.35}
+.cardLessons{display:grid;gap:8px;margin-top:14px}
+.cardLessons a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;background:#ffd08e;color:#281a0d;font-size:16px;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+.cardLessons a:hover,.cardLessons a:focus-visible{background:#ffe0ac;color:#281a0d}
+.cardLessons svg{flex:none;width:19px;height:19px}
+.cardLessons svg:last-child{margin-left:auto}
+@media(max-width:620px){
+ .stage .ribbon{left:5px;bottom:6px;font-size:12px;padding:5px 7px}
+ .stage .ribbon svg{width:12px;height:12px}
+}
+@media(max-width:355px){.stage .ribbon svg{display:none}}
 .itemBoards{position:absolute;right:10px;top:148px;display:inline-flex;align-items:center;padding:5px 10px;border:1px solid #ffc77870;border-radius:20px;font-size:13px;line-height:1.35;color:#ffd08e;background:#241a12f5;box-shadow:0 2px 7px #0005}
 .itemBoards:hover,.itemBoards:focus-visible{background:#ffca79;color:#271907}
 @media(max-width:620px){.itemBoards{right:6px;top:110px;font-size:12px;padding:5px 8px}}
+
 /* Local editing and published lesson pages */
 .guideThumb{display:inline-block;vertical-align:top;width:calc(33.333% - 12px);margin:10px 6px;font-size:14px}
 .guideThumb>button{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;width:100%;aspect-ratio:1.35;background:var(--panel);border:1px solid var(--edge);border-radius:12px;cursor:zoom-in;overflow:hidden}
@@ -312,6 +326,11 @@ dialog.wide:has(> .inside > :is(.rankMeta,.lineupEditor)){width:min(1480px,96vw)
 .tierTile[aria-pressed=true]:after{border:3px solid var(--gold)}
 .tierTile.insertBefore:after{border-left:4px solid white}.tierTile.insertAfter:after{border-right:4px solid white}
 .tierTile[draggable=true]{cursor:grab}
+.tierLessonToggle{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;color:#e0d8cd}
+.tierWorkspace>.tierLessonToggle{margin:0 0 12px}
+.tierLessonToggle input{margin:0;accent-color:var(--gold);cursor:pointer}
+.tierLessonToggle svg,.tierTile .tierLessonMark{width:18px;height:18px;padding:3px;background:#ffcf80;color:#271907;border-radius:5px;stroke-width:2.5}
+.tierTile .tierLessonMark{position:absolute;top:2px;left:2px;width:clamp(15px,30%,22px);height:auto;aspect-ratio:1;box-shadow:0 1px 4px #0008;pointer-events:none}
 .tierTools,.tierTools button,.tierTools label,.tierBankHead,.tierHelp{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .tierTools,.tierBank,.tierBank select{font-size:14px}
 .tierTools{gap:10px 20px;margin-bottom:12px;color:#e0d8cd}
