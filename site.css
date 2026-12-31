@@ -241,6 +241,66 @@ article .lessonVideo{margin-block:22px}
 .mediaWide .tierFile{width:100%;padding-inline:48px}
 .mediaWide>.mediaPaste{position:absolute;right:10px;top:10px}
 .writing:has(textarea:focus) textarea{border-color:#b38c5d}
+/* Side-by-side article workspace. Nested lineup dialogs retain their own sizing. */
+dialog.wide[open]:has(>.inside>.liveDesk){display:flex;flex-direction:column;width:min(1760px,96vw);height:95dvh;max-height:95dvh;overflow:hidden}
+dialog:has(>.inside>.liveDesk)>.pophead{padding:12px 20px;font-size:17px}
+.inside:has(>.liveDesk){display:flex;flex:1;flex-direction:column;min-height:0;padding:0}
+.liveDesk{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:minmax(0,1fr);min-height:0;flex:1}
+.liveDesk+.savebar{margin:0;padding:10px 20px;flex:none}
+.liveDesk+.savebar .btn{padding:9px 15px;font-size:15px}
+.livePane{min-width:0;min-height:0;display:flex;flex-direction:column}
+.livePane+.livePane{border-left:1px solid var(--edge)}
+.deskHeading,.deskHeading b,.deskHeading label{display:flex;align-items:center;gap:8px}
+.deskHeading{justify-content:space-between;padding:10px 18px;font-size:15px;border-bottom:1px solid var(--edge);background:#201e21}
+.deskHeading svg{width:17px;height:17px;color:var(--gold)}
+.deskHeading label,.deskHeading .more{font-size:14px;cursor:pointer}
+.deskHeading .more,.liveScroll .inlineBoard .more{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.deskHeading,.liveScroll .inlineBoard .between{line-height:1.45}
+.deskHeading label{color:var(--dim);gap:5px}
+.deskHeading input{accent-color:var(--gold)}
+.deskHeading [aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.liveScroll,.editScroll{overflow:auto;scrollbar-width:thin;flex:1;min-height:0;overscroll-behavior:contain}
+.liveScroll{background:var(--dark);padding:18px clamp(16px,2vw,36px) 60px;overflow-wrap:anywhere}
+.liveScroll article>h1:first-child{font-size:clamp(26px,2.2vw,38px)}
+.liveAnchor{display:contents}
+.liveScroll .liveEmpty{color:var(--dim);font-size:15px}
+.editScroll{display:flex;flex-direction:column;padding:14px 16px 10px}
+.editScroll>*{flex:none}
+.editScroll>.writing{flex:1;display:flex;flex-direction:column;gap:10px;margin:12px 0 0}
+.editScroll .layoutTools{margin:0}
+.articleSettings{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--edge)}
+.articleSettings .field{font-size:14px;margin-bottom:10px;gap:5px}
+.articleSettings .field input{padding:8px 11px;font-size:15px}
+.articleSettings .twofields{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.articleSettings .chooser{max-height:35dvh;overflow:auto}
+.insertTools{gap:7px}
+.insertTools .btn{white-space:nowrap}
+.insertTools .boardTools{display:flex;flex-wrap:wrap;gap:7px}
+.insertTools .btn,.articleSettings .mediaInput .btn{font-size:14px;padding:7px 10px;gap:5px;min-height:34px}
+.insertTools svg{width:16px;height:16px}
+.editScroll .boardIndex{font-size:14px;margin:12px 0 0}
+.editScroll .boardIndex[open]{max-height:32dvh;overflow:auto}
+.editScroll .layoutPicker select{font-size:14px;padding:6px 8px}
+.editScroll .writing textarea{resize:none;flex:1;min-height:235px;width:100%;font-size:16px;line-height:1.8;scrollbar-width:thin;color:var(--ink);padding:12px 14px;background:#151416;border:1px solid #ffffff29;border-radius:10px;outline:none}
+.editScroll .writing textarea:focus{border-color:#c69052}
+.writingHint{font-size:13px}
+@media(max-width:800px){
+ .liveDesk{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,38fr) minmax(0,62fr)}
+ .livePane+.livePane{border-left:0;border-top:1px solid var(--edge)}
+ .deskHeading{padding:7px 12px}
+ .liveScroll,.editScroll{padding:10px}
+ .liveDesk+.savebar{padding:8px}
+ .liveDesk+.savebar .btn{font-size:13px;padding:8px}
+ .liveDesk+.savebar .row{gap:6px}
+ .insertTools{flex-wrap:nowrap;overflow-x:auto;padding-block:3px;scrollbar-width:thin}
+ .insertTools>*{flex:none;white-space:nowrap}
+ .insertTools .boardTools{flex-wrap:nowrap}
+ .editScroll .writing textarea{min-height:160px}
+ .editScroll .layoutPicker{font-size:13px;gap:4px}
+ .editScroll .layoutPicker select{padding:5px}
+ .editScroll .layoutTools{gap:6px}
+ .editScroll .articleSettings .twofields{grid-template-columns:minmax(0,1fr)}
+}
 .layoutTools,.layoutPicker{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .layoutTools{margin-bottom:12px}
 .layoutTools small{flex:1 1 200px}
@@ -275,6 +335,49 @@ article h6.articleHeading{font-size:16px;color:var(--gold)}
 .articleColumn .combo{gap:6px}
 .articleColumn .combo button{max-width:100%;padding:7px}
 .articleColumn .combo .art{max-width:100%;height:70px}
+.articleSymbol{margin:18px 0}
+.articleIcon{display:inline-flex;vertical-align:top;flex-direction:column;align-items:center;gap:7px;max-width:100%;font-size:15px;padding:12px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--panel)}
+.articleIcon:hover,.monsterSkills button:hover{border-color:var(--gold);background:#302a24}
+.articleIcon>.art{width:108px;max-width:100%;height:auto;aspect-ratio:1}
+.articleIcon>span{overflow-wrap:anywhere;line-height:1.35;font-weight:600}
+.articleIcon>small{font-size:12px}
+.articleIcon[data-kind=野怪]>.art,.monsterSummary>.art{background-color:#352b31;border-radius:10px;box-shadow:inset 0 0 0 1px #ffcc8036}
+.articleIcon .enchantGem{isolation:isolate;display:grid;place-items:center;position:relative;color:var(--gem);background:radial-gradient(ellipse,color-mix(in srgb,var(--gem) 23%,#17151c),#17151c 75%);border-radius:12px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gem) 40%,transparent)}
+.enchantGem:before{content:"";position:absolute;inset:17%;transform:rotate(45deg);border-radius:18%;border:1px solid currentColor;opacity:.42}
+.enchantGem svg{width:46%;height:46%;stroke-width:1.65;filter:drop-shadow(0 0 8px currentColor)}
+.articleColumn .articleIcon{padding:7px}
+.articleColumn .articleIcon>.art{width:70px}
+.iconPicker>.row{margin-bottom:16px}
+.iconPicker .search{flex:1 1 225px;min-width:0}
+.iconChoices{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:10px;max-height:62dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px}
+.iconChoices .articleIcon{padding:8px 5px;font-size:14px;min-width:0;width:100%}
+.iconChoices .articleIcon>.art{width:78px}
+.monsterSummary,.monsterSkills,.monsterSkills button,.monsterSummary b,.enchantList button{display:flex;align-items:center;gap:12px}
+.monsterSummary{gap:18px}
+.monsterSummary>.art{width:100px}
+.monsterSummary h2{margin:4px 0 8px}
+.monsterSummary b{color:#ff9889;gap:6px}
+.monsterSummary b svg{width:16px;fill:currentColor}
+.monsterDetail h3{font-size:16px;color:var(--gold);margin:20px 0 12px}
+.monsterDetail .boardWrap .board{max-height:none}
+.monsterSkills{flex-wrap:wrap}
+.monsterSkills button,.enchantList button{border-radius:10px;border:1px solid var(--edge);background:var(--panel);padding:8px 12px 8px 8px;text-align:left;font-size:15px}
+.monsterSkills .art{border:2px solid var(--tone);border-radius:50%;width:52px}
+.monsterSkills small,.enchantList small{display:block;margin-top:4px}
+.monsterSkills small{color:var(--tone)}
+.monsterInfo{margin-top:18px;padding:16px;background:#131214;border-radius:12px}
+.monsterInfo p{font-size:16px}
+.enchantList{display:grid;gap:8px;margin-top:12px;max-height:58dvh;overflow:auto}
+.enchantList .art{width:auto;height:58px}
+@media(max-width:620px){
+ .articleIcon{font-size:14px;padding:8px}
+ .articleIcon>.art{width:78px}
+ .iconChoices{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:7px}
+ .monsterSummary>.art{width:72px}
+ .monsterSummary h2{font-size:19px}
+ .monsterSkills{gap:6px}
+ .monsterSkills .art{width:40px}
+}
 @media(max-width:620px){.articleColumns{grid-template-columns:repeat(2,minmax(0,1fr))}.articleColumn:has(.inlineBoard){grid-column:1/-1}}
 .guideThumb{display:inline-block;vertical-align:top;width:calc(33.333% - 12px);margin:10px 6px;font-size:14px}
 .guideThumb>button{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;width:100%;aspect-ratio:1.35;background:var(--panel);border:1px solid var(--edge);border-radius:12px;cursor:zoom-in;overflow:hidden}
@@ -549,9 +652,10 @@ dialog.wide:has(> .inside > :is(.rankMeta,.lineupEditor)){width:min(1480px,96vw)
 .atlasChoice .boardWrap{margin-bottom:0}
 .atlasPicker p{font-size:14px;color:var(--dim);margin-bottom:0}
 /* Board and fixed elemental sockets share a column grid. */
-.boardWrap{--spacing:4px;--inset:6px;margin:15px 0 18px;min-width:0}
-.boardWrap .board,.boardWrap .cellRow{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:var(--spacing);padding:var(--inset);width:100%;border:1px solid #b7894e55;background:#100e11}
-.boardWrap .board{margin:0;aspect-ratio:calc(var(--count)*.49);border-radius:12px 12px 0 0;border-bottom:none;grid-template-rows:minmax(0,1fr)}
+.boardWrap{--spacing:4px;--inset:6px;margin:15px 0 18px;min-width:0;
+ --pitch:calc((100% - 2 * var(--inset) - 2px + var(--spacing)) / 10)}
+.boardWrap .board,.boardWrap .cellRow{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:var(--spacing);padding:var(--inset);width:calc(100% - (10 - var(--count)) * var(--pitch));margin-inline:auto;border:1px solid #b7894e55;background:#100e11}
+.boardWrap .board{margin-block:0;aspect-ratio:calc(var(--count)*.49);border-radius:12px 12px 0 0;border-bottom:none;grid-template-rows:minmax(0,1fr)}
 .boardWrap .cellRow{padding-top:0;position:relative;border-top:none;border-radius:0 0 12px 12px}
 .boardWrap .slot b{color:#fff;background:linear-gradient(transparent,#0d0913ef 50%);padding:7px 2px 3px;line-height:1.35;text-align:center;text-shadow:0 1px 2px #000}
 .boardWrap .slot:has(.enchantedName){container-type:inline-size}
